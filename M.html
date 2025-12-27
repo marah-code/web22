@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* تنسيق خلفية الصفحة وجعل المحتوى في المنتصف */
+        body {
+            background: linear-gradient(135deg, rgb(120, 17, 17), rgb(0, 0, 0));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        /* تنسيق مربع الإدخال */
+        input[type="number"] {
+            background-color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        /* تنسيق الزر */
+        button {
+            background-color: #800000; /* لون كبدي */
+            color: white;
+            border: 2px solid white; /* حدود بيضاء */
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* تأثير عند تمرير الماوس على الزر */
+        button:hover {
+            background-color: white;
+            color: #800000;
+        }
+
+        #demo {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <input id="Test" type="number" placeholder="أدخل رقم">
+        <br>
+        <button type="button" onclick="myFunction()">Submit</button>
+        <p id="demo"></p>
+    </div>
+
+    <script>
+    function myFunction() {
+      let x = document.getElementById("Test").value;
+      let text;
+      // التأكد من أن الحقل ليس فارغاً وأن الرقم بين 1 و 10
+      if (x !== "" && x >= 1 && x <= 10) {
+        text = "إدخال صحيح ✅";
+        document.getElementById("demo").style.color = "#4CAF50"; // أخضر فاتح ليتناسب مع الخلفية
+      } else {
+        text = "خطأ: يرجى إدخال رقم بين 1 و 10 ❌";
+        document.getElementById("demo").style.color = "#ff9999"; // أحمر فاتح ليكون واضحاً
+      }
+      document.getElementById("demo").innerHTML = text;
+    }
+    </script>
+
+</body>
+</html>
